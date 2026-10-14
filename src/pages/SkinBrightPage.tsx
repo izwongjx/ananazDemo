@@ -8,7 +8,7 @@ import { skinBrightTreatments } from '../data/skinBright'
 
 export default function SkinBrightPage() {
   return (
-    <div className="bg-cream min-h-screen pt-24">
+    <div className="bg-cream min-h-screen">
 
 
       {/* ── HERO ─────────────────────────────────────────────────────── */}

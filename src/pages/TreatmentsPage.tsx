@@ -43,7 +43,7 @@ export default function TreatmentsPage() {
   }, [hash])
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen text-dark selection:bg-gold/20 pt-24">
+    <div className="bg-[#FAF9F6] min-h-screen text-dark selection:bg-gold/20 pt-20">
 
 
       {/* ── SECTION 01: HERO / INTRO ──────────────────────────────── */}

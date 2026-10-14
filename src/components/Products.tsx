@@ -52,7 +52,7 @@ export default function Products() {
 
         {/* Product strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {productsData.map((p, i) => (
+          {productsData.slice(0, 6).map((p, i) => (
             <motion.div
               key={p.id}
               initial={{ opacity: 0, y: 28 }}
@@ -60,7 +60,19 @@ export default function Products() {
               transition={{ duration: 0.55, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="product-card bg-white group border border-divider"
             >
-              <div className="img-placeholder w-full h-52 bg-[#F0EBE3]" />
+              <div className="relative w-full h-52 bg-[#F0EBE3] overflow-hidden">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <p.icon size={48} className="text-gold/20" />
+                </div>
+                {p.image && (
+                  <img 
+                    src={p.image} 
+                    alt={p.name} 
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+                  />
+                )}
+              </div>
               <div className="p-5 border-t border-divider group-hover:border-gold transition-colors duration-300">
                 <span className="font-body text-[10px] tracking-[0.18em] uppercase text-gold">{p.tag}</span>
                 <h3 className="font-display text-xl font-semibold text-dark mt-1 mb-3">{p.name}</h3>

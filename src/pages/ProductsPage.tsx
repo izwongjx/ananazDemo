@@ -79,19 +79,19 @@ export default function ProductsPage() {
           <h2 className="font-display text-3xl lg:text-4xl font-semibold text-dark">Signature Formulas</h2>
         </motion.div>
 
-        {/* Desktop Tabs (hidden on small screens) */}
-        <div className="hidden lg:block relative mb-12 w-[98vw] left-1/2 -translate-x-1/2">
-          <div className="flex items-center justify-center gap-3 xl:gap-4 overflow-hidden px-4 pb-0 w-full">
+        {/* Desktop Tabs (stacked wrapped rows) */}
+        <div className="hidden lg:block mb-12 max-w-4xl mx-auto px-4">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {filterCategories.map((cat) => {
               const isActive = cat === currentFilter
               return (
                 <button
                   key={cat}
                   onClick={() => setCurrentFilter(cat)}
-                  className={`whitespace-nowrap flex-shrink-0 flex justify-center items-center px-6 py-3 rounded-full font-body text-[11px] xl:text-xs tracking-widest uppercase font-bold transition-all duration-300 text-center leading-tight ${
+                  className={`flex-shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-full font-body text-[11px] tracking-wider uppercase font-bold transition-all duration-300 text-center leading-tight ${
                     isActive 
-                      ? 'bg-gold text-white shadow-md' 
-                      : 'bg-white text-dark/70 hover:text-gold border border-divider hover:border-gold shadow-sm'
+                      ? 'bg-gold text-white shadow-md scale-105' 
+                      : 'bg-white text-dark/70 hover:text-gold border border-divider hover:border-gold shadow-sm hover:scale-[1.02]'
                   }`}
                 >
                   {cat}
@@ -136,8 +136,18 @@ export default function ProductsPage() {
                 className="group flex flex-col bg-cream border border-divider hover:border-gold hover:shadow-lg transition-all overflow-hidden h-full"
               >
                 {/* Image */}
-                <div className="relative w-full aspect-square overflow-hidden flex-shrink-0">
-                  <div className="img-placeholder w-full h-full bg-divider group-hover:scale-105 transition-transform duration-700" />
+                <div className="relative w-full aspect-square overflow-hidden flex-shrink-0 bg-divider">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <Icon size={48} className="text-gold/20" />
+                  </div>
+                  {p.image && (
+                    <img 
+                      src={p.image} 
+                      alt={p.name} 
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+                    />
+                  )}
                   <span className={`absolute top-3 left-3 lg:top-5 lg:left-5 ${p.tagColor} font-body text-[8px] lg:text-[10px] font-bold tracking-[0.2em] uppercase px-2 py-1 lg:px-3 lg:py-1.5`}>
                     {p.category}
                   </span>
@@ -243,8 +253,18 @@ export default function ProductsPage() {
 
               <div className="p-8 space-y-8">
                 {/* Image */}
-                <div className="aspect-video bg-divider rounded-xl overflow-hidden">
-                  <div className="img-placeholder w-full h-full" />
+                <div className="relative aspect-video bg-divider rounded-xl overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <selected.icon size={64} className="text-gold/20" />
+                  </div>
+                  {selected.image && (
+                    <img 
+                      src={selected.image} 
+                      alt={selected.name} 
+                      className="absolute inset-0 w-full h-full object-cover"
+                      onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+                    />
+                  )}
                 </div>
 
                 {/* Price */}

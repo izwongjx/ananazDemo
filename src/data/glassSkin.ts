@@ -3,6 +3,10 @@ import { SkinTreatment } from './skinTreatments'
 export const glassSkinTreatments: SkinTreatment[] = [
   {
     id: 'signature-triple-glow',
+    mainServiceImg: '/images/collection/glass-skin/signature-triple-glow/main-service/Triple glow.png',
+    treatmentProcessImg: '/images/collection/glass-skin/signature-triple-glow/treatment-process/placeholder.jpg',
+    beforeImage: '/images/about/before-and-afters/glass-skin-triple-glow/before.jpg',
+    afterImage: '/images/about/before-and-afters/glass-skin-triple-glow/after.jpg',
     num: '01',
     name: 'Signature Triple Glow',
     tag: 'Signature',

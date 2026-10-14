@@ -3,6 +3,10 @@ import { SkinTreatment } from './skinTreatments'
 export const acneTreatments: SkinTreatment[] = [
   {
     id: 'acne-recovery-complex',
+    mainServiceImg: '/images/collection/acne/acne-recovery-complex/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/acne/acne-recovery-complex/treatment-process/placeholder.jpg',
+    beforeImage: '/images/about/before-and-afters/acne/before.jpg',
+    afterImage: '/images/about/before-and-afters/acne/after.jpg',
     num: '01',
     name: 'Acne Recovery Complex™',
     tag: 'Signature',

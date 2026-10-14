@@ -8,7 +8,7 @@ import { bodyWellnessTreatments } from '../data/bodyWellness'
 
 export default function BodyWellnessPage() {
   return (
-    <div className="bg-cream min-h-screen pt-24">
+    <div className="bg-cream min-h-screen">
 
 
       {/* ── HERO ─────────────────────────────────────────────────────── */}

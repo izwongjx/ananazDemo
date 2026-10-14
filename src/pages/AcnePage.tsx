@@ -8,7 +8,7 @@ import { acneTreatments } from '../data/acne'
 
 export default function AcnePage() {
   return (
-    <div className="bg-cream min-h-screen pt-24">
+    <div className="bg-cream min-h-screen">
 
 
       {/* ── HERO ─────────────────────────────────────────────────────── */}

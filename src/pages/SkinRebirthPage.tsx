@@ -8,7 +8,7 @@ import { skinRebirthTreatments } from '../data/skinRebirth'
 
 export default function SkinRebirthPage() {
   return (
-    <div className="bg-cream min-h-screen pt-24">
+    <div className="bg-cream min-h-screen">
 
 
       {/* ── HERO ─────────────────────────────────────────────────────── */}

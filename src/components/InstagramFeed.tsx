@@ -2,14 +2,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
-const posts = [
-  { id: 1, caption: 'That glow after a Pro Series Skin Tag session ✨ #ananaz #skincare' },
-  { id: 2, caption: 'Meet our certified therapists — your skin is in safe hands 💛 #medispa' },
-  { id: 3, caption: 'Our Bangi Seksyen 9 branch is ready to welcome you! #ananazbangi' },
-  { id: 4, caption: 'Bridal prep starts here 👰 Pakej Bridal from RM350 #ananazbridal' },
-  { id: 5, caption: 'Real results from real clients 🌿 #skintagremoval #ananaz' },
-  { id: 6, caption: 'Beauty Academy graduates 2024 — so proud of each one 💪 #ananazacademy' },
-]
+import { instagramPosts } from '../data/instagram'
 
 export default function InstagramFeed() {
   const ref = useRef(null)
@@ -55,15 +48,22 @@ export default function InstagramFeed() {
           className="flex gap-3 px-6 lg:px-10"
           style={{ width: 'max-content' }}
         >
-          {posts.map(post => (
+          {instagramPosts.map(post => (
             <a
               key={post.id}
-              href="https://www.instagram.com/ananaz.official"
+              href={post.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-shrink-0 w-52 lg:w-64 group relative overflow-hidden"
+              className="flex-shrink-0 w-52 lg:w-64 h-52 lg:h-64 group relative overflow-hidden bg-[#F0EBE3]"
             >
-              <div className="img-placeholder w-full h-52 lg:h-64 bg-[#F0EBE3] transition-transform duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 img-placeholder w-full h-full bg-[#F0EBE3] transition-transform duration-500 group-hover:scale-105" />
+              
+              <img 
+                src={post.image}
+                alt={post.caption}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+              />
 
               {/* Caption overlay on hover */}
               <div className="absolute inset-0 bg-dark/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">

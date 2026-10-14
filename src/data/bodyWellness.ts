@@ -3,6 +3,9 @@ import { SkinTreatment } from './skinTreatments'
 export const bodyWellnessTreatments: SkinTreatment[] = [
   {
     id: 'signature-body-spa',
+    mainServiceImg: '/images/collection/body-wellness/signature-body-spa/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/body-wellness/signature-body-spa/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/body-wellness/signature-body-spa/before-after/placeholder.jpg',
     num: '01',
     name: 'Signature Body Spa',
     tag: 'Signature',
@@ -37,6 +40,9 @@ export const bodyWellnessTreatments: SkinTreatment[] = [
   },
   {
     id: 'therapeutic-massage',
+    mainServiceImg: '/images/collection/body-wellness/therapeutic-massage/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/body-wellness/therapeutic-massage/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/body-wellness/therapeutic-massage/before-after/placeholder.jpg',
     num: '02',
     name: 'Therapeutic Massage',
     tag: 'Popular',
@@ -69,6 +75,9 @@ export const bodyWellnessTreatments: SkinTreatment[] = [
   },
   {
     id: 'herbal-wellness-therapy',
+    mainServiceImg: '/images/collection/body-wellness/herbal-wellness-therapy/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/body-wellness/herbal-wellness-therapy/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/body-wellness/herbal-wellness-therapy/before-after/placeholder.jpg',
     num: '03',
     name: 'Herbal Wellness Therapy',
     tag: 'Detox',
@@ -101,6 +110,9 @@ export const bodyWellnessTreatments: SkinTreatment[] = [
   },
   {
     id: 'womens-wellness',
+    mainServiceImg: '/images/collection/body-wellness/womens-wellness/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/body-wellness/womens-wellness/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/body-wellness/womens-wellness/before-after/placeholder.jpg',
     num: '04',
     name: 'Women’s Wellness',
     tag: 'Specialised',
@@ -133,6 +145,9 @@ export const bodyWellnessTreatments: SkinTreatment[] = [
   },
   {
     id: 'body-rituals',
+    mainServiceImg: '/images/collection/body-wellness/body-rituals/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/body-wellness/body-rituals/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/body-wellness/body-rituals/before-after/placeholder.jpg',
     num: '05',
     name: 'Body Rituals',
     tag: 'Luxury',
@@ -166,6 +181,9 @@ export const bodyWellnessTreatments: SkinTreatment[] = [
   },
   {
     id: 'wellness-enhancements',
+    mainServiceImg: '/images/collection/body-wellness/wellness-enhancements/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/body-wellness/wellness-enhancements/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/body-wellness/wellness-enhancements/before-after/placeholder.jpg',
     num: '06',
     name: 'Wellness Enhancements',
     tag: 'Add-on',

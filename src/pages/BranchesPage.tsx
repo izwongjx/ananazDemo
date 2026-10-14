@@ -1,50 +1,93 @@
-import { useState } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { MapPin, Phone, Clock, ExternalLink, ArrowRight, Image as ImageIcon } from 'lucide-react'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import { MapPin, Phone, Clock, ExternalLink, ArrowRight, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react'
 import { waBranch, type Branch } from '../lib/whatsapp'
 
-const branches: {
+interface BranchInfo {
   id: Branch
   num: string
   name: string
+  shortName: string
   tag: string
   address: string
   phone: string
   hours: string
   mapsUrl: string
-}[] = [
+  coverImg: string
+  gallery: string[]
+}
+
+const branches: BranchInfo[] = [
   {
     id: 'btho',
     num: '01',
     name: 'Bandar Tun Hussein Onn',
+    shortName: 'BTHO (Headquarters)',
     tag: 'Headquarters',
     address: 'No. 26B, Lake Valley, Town Park 1, Jalan Suarasa 8/4, Batu 9, 43200 Cheras, Selangor',
     phone: '+60143322893',
     hours: 'Tue – Sun, 9:00am – 6:00pm\nClosed Monday',
     mapsUrl: 'https://maps.google.com/?q=Ananaz+MediSpa+Cheras+Selangor',
+    coverImg: '/images/branches/BTHO/IMG_1408.jpg',
+    gallery: [
+      '/images/branches/BTHO/IMG_1408.jpg',
+      '/images/branches/BTHO/IMG_1380.jpg',
+      '/images/branches/BTHO/17aa35c2-6db7-4eb8-8482-b856a11950f0.jpg',
+      '/images/branches/BTHO/906fe011-5eb5-46bf-836a-a3f13e94e8ec.jpg',
+      '/images/branches/BTHO/IMG_1437.jpg',
+    ]
   },
   {
     id: 'bangi',
     num: '02',
     name: 'Bangi',
+    shortName: 'Bangi Section 9',
     tag: 'Branch',
     address: 'Bangi Section 9, 43650 Bandar Baru Bangi, Selangor',
     phone: '+60389208872',
     hours: 'Tue – Sun, 9:00am – 6:00pm\nClosed Monday',
     mapsUrl: 'https://maps.google.com/?q=Ananaz+MediSpa+Bangi',
+    coverImg: '/images/branches/BANGI/IMG_1376.jpg',
+    gallery: [
+      '/images/branches/BANGI/IMG_1376.jpg',
+      '/images/branches/BANGI/IMG_1443.jpg',
+      '/images/branches/BANGI/Room.jpg',
+      '/images/branches/BANGI/IMG_1382.jpg',
+      '/images/branches/BANGI/IMG_1383.jpg',
+      '/images/branches/BANGI/IMG_1384.jpg',
+      '/images/branches/BANGI/IMG_1385.jpg',
+    ]
   },
 ]
 
 export default function BranchesPage() {
   const [activeGallery, setActiveGallery] = useState<Branch>('btho')
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null)
 
-  // Dummy gallery data based on branch
-  const galleryImages = {
-    btho: [1, 2, 3, 4, 5, 6],
-    bangi: [1, 2, 3, 4, 5, 6]
-  }
+  const currentBranch = branches.find(b => b.id === activeGallery) || branches[0]
+  const currentGallery = currentBranch.gallery
+
+  const handleNextPhoto = useCallback(() => {
+    if (activePhotoIndex === null) return
+    setActivePhotoIndex((activePhotoIndex + 1) % currentGallery.length)
+  }, [activePhotoIndex, currentGallery.length])
+
+  const handlePrevPhoto = useCallback(() => {
+    if (activePhotoIndex === null) return
+    setActivePhotoIndex((activePhotoIndex - 1 + currentGallery.length) % currentGallery.length)
+  }, [activePhotoIndex, currentGallery.length])
+
+  // Keyboard navigation for lightbox
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (activePhotoIndex === null) return
+      if (e.key === 'Escape') setActivePhotoIndex(null)
+      if (e.key === 'ArrowRight') handleNextPhoto()
+      if (e.key === 'ArrowLeft') handlePrevPhoto()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [activePhotoIndex, handleNextPhoto, handlePrevPhoto])
 
   return (
     <div className="bg-cream min-h-screen">
@@ -98,23 +141,39 @@ export default function BranchesPage() {
               className="flex flex-col group"
             >
               
-              {/* Image Top */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-[#398880] to-[#1A3C3A] rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-500 mb-5 lg:mb-6">
-                {/* Decorative number behind image */}
-                <div className="absolute -bottom-4 lg:-bottom-6 -right-4 font-display text-[6rem] lg:text-[8rem] font-bold text-white/5 select-none leading-none z-0">
+              {/* Cover Image Top */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-dark rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 mb-5 lg:mb-6">
+                <img 
+                  src={branch.coverImg} 
+                  alt={branch.name}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 z-10"
+                />
+                
+                <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent z-15 pointer-events-none" />
+
+                {/* Decorative number behind gradient */}
+                <div className="absolute -bottom-2 -right-2 font-display text-[6rem] lg:text-[7rem] font-bold text-white/20 select-none leading-none z-20 pointer-events-none">
                   {branch.num}
                 </div>
                 
-                {/* Placeholder for real interior image */}
-                <div className="absolute inset-0 img-placeholder opacity-60 mix-blend-overlay group-hover:scale-105 transition-transform duration-700 z-10" />
-                
                 <div className="absolute top-4 left-4 lg:top-5 lg:left-5 z-20">
-                  {branch.tag === 'Headquarters' && (
-                    <span className="font-body text-[9px] tracking-[0.2em] uppercase text-white bg-dark/40 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full">
-                      HQ
+                  {branch.tag === 'Headquarters' ? (
+                    <span className="font-body text-[9px] tracking-[0.2em] uppercase font-bold text-white bg-dark/70 backdrop-blur-md border border-gold/40 px-3.5 py-1.5 rounded-full shadow-sm">
+                      Headquarters (HQ)
+                    </span>
+                  ) : (
+                    <span className="font-body text-[9px] tracking-[0.2em] uppercase font-bold text-white bg-dark/70 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full shadow-sm">
+                      Branch
                     </span>
                   )}
                 </div>
+
+                <button 
+                  onClick={() => setActiveGallery(branch.id)}
+                  className="absolute bottom-4 left-4 z-20 font-body text-[10px] tracking-widest uppercase font-bold text-white bg-white/20 backdrop-blur-md hover:bg-white hover:text-dark px-3.5 py-1.5 rounded-lg transition-all duration-300 flex items-center gap-1.5 opacity-90 group-hover:opacity-100"
+                >
+                  <Maximize2 size={12} /> View Gallery ({branch.gallery.length} photos)
+                </button>
               </div>
 
               {/* Content Bottom */}
@@ -125,25 +184,25 @@ export default function BranchesPage() {
 
                 <div className="space-y-2.5 lg:space-y-3 mb-6 lg:mb-8 flex-grow">
                   <div className="flex gap-3 items-start">
-                    <MapPin size={16} className="text-gold flex-shrink-0 mt-0.5 lg:w-[16px] lg:h-[16px]" />
-                    <span className="font-body text-xs lg:text-sm text-muted leading-relaxed line-clamp-2 lg:line-clamp-none">{branch.address}</span>
+                    <MapPin size={16} className="text-gold flex-shrink-0 mt-0.5" />
+                    <span className="font-body text-xs lg:text-sm text-muted leading-relaxed">{branch.address}</span>
                   </div>
                   <div className="flex gap-3 items-center">
-                    <Phone size={16} className="text-gold flex-shrink-0 lg:w-[16px] lg:h-[16px]" />
+                    <Phone size={16} className="text-gold flex-shrink-0" />
                     <span className="font-body text-xs lg:text-sm font-medium text-dark">{branch.phone}</span>
                   </div>
                   <div className="flex gap-3 items-start">
-                    <Clock size={16} className="text-gold flex-shrink-0 mt-0.5 lg:w-[16px] lg:h-[16px]" />
+                    <Clock size={16} className="text-gold flex-shrink-0 mt-0.5" />
                     <div className="font-body text-xs lg:text-sm text-muted whitespace-pre-line leading-relaxed">{branch.hours}</div>
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-2 lg:gap-3">
+                <div className="flex flex-col sm:flex-row gap-2.5 lg:gap-3">
                   <a
                     href={waBranch(branch.id)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 btn-premium btn-premium-solid py-3 text-[9px] lg:text-[10px] font-bold tracking-widest uppercase flex items-center justify-center gap-2 group"
+                    className="flex-1 btn-premium btn-premium-solid py-3.5 text-[9px] lg:text-[10px] font-bold tracking-widest uppercase flex items-center justify-center gap-2 group"
                   >
                     WhatsApp Branch
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -152,7 +211,7 @@ export default function BranchesPage() {
                     href={branch.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 border border-divider text-dark font-body text-[9px] lg:text-[10px] px-4 py-3 tracking-widest uppercase font-bold hover:bg-white hover:shadow-sm hover:border-dark/20 transition-all duration-300 group"
+                    className="flex-1 flex items-center justify-center gap-2 border border-divider text-dark font-body text-[9px] lg:text-[10px] px-4 py-3.5 tracking-widest uppercase font-bold hover:bg-white hover:shadow-sm hover:border-dark/20 transition-all duration-300 group rounded-none"
                   >
                     <ExternalLink size={14} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
                     Get Directions
@@ -169,26 +228,30 @@ export default function BranchesPage() {
         {/* Gallery Header & Filters */}
         <div className="flex flex-col mb-12">
           {/* Centered Large Header */}
-          <div className="text-center mb-10 lg:mb-16">
+          <div className="text-center mb-10 lg:mb-14">
             <p className="font-body text-[10px] tracking-[0.3em] uppercase text-gold mb-2 font-bold">Discover The Environment</p>
-            <h2 className="font-display text-4xl lg:text-5xl font-semibold text-dark">Our Branches Gallery</h2>
+            <h2 className="font-display text-4xl lg:text-5xl font-semibold text-dark mb-4">Our Branches Gallery</h2>
+            <p className="font-body text-muted text-sm max-w-md mx-auto">Click any photo to view in full size.</p>
           </div>
 
-          {/* Left-Aligned Filter Tabs */}
-          <div className="flex justify-start items-center gap-2 sm:gap-3 w-full">
+          {/* Centered Filter Tabs */}
+          <div className="flex justify-center items-center gap-3 w-full">
             {branches.map((branch) => {
               const isActive = branch.id === activeGallery
               return (
                 <button
                   key={branch.id}
-                  onClick={() => setActiveGallery(branch.id)}
-                  className={`px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-body text-[9px] sm:text-xs tracking-wider sm:tracking-widest uppercase font-bold transition-all duration-300 text-center leading-tight ${
+                  onClick={() => {
+                    setActiveGallery(branch.id)
+                    setActivePhotoIndex(null)
+                  }}
+                  className={`px-6 py-3 rounded-full font-body text-xs tracking-widest uppercase font-bold transition-all duration-300 text-center leading-tight ${
                     isActive 
                       ? 'bg-dark text-white shadow-md' 
-                      : 'bg-transparent text-dark/60 hover:bg-white hover:text-dark border border-divider shadow-sm'
+                      : 'bg-white text-dark/70 hover:bg-cream hover:text-dark border border-divider shadow-sm'
                   }`}
                 >
-                  {branch.name}
+                  {branch.name} ({branch.gallery.length})
                 </button>
               )
             })}
@@ -199,45 +262,102 @@ export default function BranchesPage() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeGallery}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.4 }}
-            className="columns-2 md:columns-2 lg:columns-3 gap-3 md:gap-4 lg:gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {galleryImages[activeGallery].map((imgItem, i) => {
-              // Simulate varying heights for the placeholders to show the masonry effect (responsive for mobile vs desktop)
-              const heights = [
-                'h-40 md:h-[28rem]', 
-                'h-32 md:h-64', 
-                'h-48 md:h-96', 
-                'h-36 md:h-80', 
-                'h-44 md:h-72', 
-                'h-32 md:h-[22rem]'
-              ]
-              return (
-                <div 
-                  key={i} 
-                  className={`relative overflow-hidden rounded-2xl bg-divider group break-inside-avoid mb-3 md:mb-4 lg:mb-6 ${heights[i % heights.length]} hover:shadow-lg transition-shadow duration-300`}
-                >
-                  <div className="absolute inset-0 flex items-center justify-center text-dark/10">
-                    <ImageIcon size={32} />
-                  </div>
-                  <div className="absolute inset-0 img-placeholder opacity-50 mix-blend-multiply group-hover:scale-105 transition-transform duration-700" />
-                  
-                  {/* Overlay on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                    <p className="font-body text-white text-xs tracking-widest uppercase font-bold opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 delay-100">
-                      {branches.find(b => b.id === activeGallery)?.name} Environment
-                    </p>
-                  </div>
+            {currentGallery.map((photoSrc, i) => (
+              <motion.div 
+                key={photoSrc}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+                onClick={() => setActivePhotoIndex(i)}
+                className="group relative cursor-pointer overflow-hidden rounded-2xl bg-white border border-divider shadow-sm hover:shadow-xl transition-all duration-500 aspect-[4/3]"
+              >
+                <img 
+                  src={photoSrc} 
+                  alt={`${currentBranch.name} Branch Photo`} 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                />
+                <div className="absolute inset-0 bg-dark/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <span className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-white scale-90 group-hover:scale-100 transition-transform duration-300 shadow-lg">
+                    <Maximize2 size={20} />
+                  </span>
                 </div>
-              )
-            })}
+              </motion.div>
+            ))}
           </motion.div>
         </AnimatePresence>
       </section>
+
+      {/* ── LIGHTBOX MODAL ────────────────────────────────────────────── */}
+      <AnimatePresence>
+        {activePhotoIndex !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-dark/95 backdrop-blur-xl flex flex-col items-center justify-between p-4 sm:p-8 select-none"
+            onClick={() => setActivePhotoIndex(null)}
+          >
+            {/* Top Bar */}
+            <div className="w-full max-w-6xl flex justify-between items-center text-white/80 z-20" onClick={(e) => e.stopPropagation()}>
+              <div className="font-body text-xs tracking-widest uppercase font-bold text-gold">
+                {currentBranch.name} • {activePhotoIndex + 1} of {currentGallery.length}
+              </div>
+              <button 
+                onClick={() => setActivePhotoIndex(null)}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+                aria-label="Close photo modal"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Main Photo Area */}
+            <div className="relative w-full max-w-5xl flex-1 flex items-center justify-center my-4" onClick={(e) => e.stopPropagation()}>
+              {/* Prev Button */}
+              <button 
+                onClick={handlePrevPhoto}
+                className="absolute left-2 sm:left-4 z-20 w-12 h-12 rounded-full bg-dark/60 hover:bg-gold border border-white/20 hover:border-gold flex items-center justify-center text-white transition-all shadow-lg"
+                aria-label="Previous photo"
+              >
+                <ChevronLeft size={24} />
+              </button>
+
+              {/* Photo */}
+              <motion.div 
+                key={activePhotoIndex}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3 }}
+                className="max-h-[82vh] max-w-full flex items-center justify-center overflow-hidden rounded-xl shadow-2xl"
+              >
+                <img 
+                  src={currentGallery[activePhotoIndex]} 
+                  alt={`${currentBranch.name} Branch Photo`}
+                  className="max-h-[82vh] max-w-full object-contain rounded-xl"
+                />
+              </motion.div>
+
+              {/* Next Button */}
+              <button 
+                onClick={handleNextPhoto}
+                className="absolute right-2 sm:right-4 z-20 w-12 h-12 rounded-full bg-dark/60 hover:bg-gold border border-white/20 hover:border-gold flex items-center justify-center text-white transition-all shadow-lg"
+                aria-label="Next photo"
+              >
+                <ChevronRight size={24} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       
-          </div>
+    </div>
   )
 }
+

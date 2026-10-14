@@ -11,6 +11,7 @@ type TreatmentItem = {
   tags?: string[]
   tag?: string
   tagColor?: string
+  mainServiceImg?: string
 }
 
 type Props = {
@@ -56,21 +57,19 @@ export default function TreatmentGrid({ currentCategory, items }: Props) {
         </div>
       </div>
 
-      {/* Desktop Tabs (hidden on small screens) */}
-      <div className="hidden lg:block relative mb-12 w-[98vw] left-1/2 -translate-x-1/2">
-        <div 
-          className="flex items-center justify-center gap-3 xl:gap-4 overflow-hidden px-4 pb-0 w-full"
-        >
+      {/* Desktop Tabs (stacked wrapped rows) */}
+      <div className="hidden lg:block mb-12 max-w-5xl mx-auto px-4">
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
           {tabs.map((tab) => {
             const isActive = tab.id === currentCategory
             return (
               <Link
                 key={tab.id}
                 to={tab.path}
-                className={`whitespace-nowrap flex-shrink-0 flex justify-center items-center px-4 py-3 rounded-full font-body text-[11px] xl:text-xs tracking-widest uppercase font-bold transition-all duration-300 text-center leading-tight ${
+                className={`flex-shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-full font-body text-[11px] tracking-wider uppercase font-bold transition-all duration-300 text-center leading-tight ${
                   isActive 
-                    ? 'bg-gold text-white shadow-md' 
-                    : 'bg-white text-dark/70 hover:text-gold border border-divider hover:border-gold shadow-sm'
+                    ? 'bg-gold text-white shadow-md scale-105' 
+                    : 'bg-white text-dark/70 hover:text-gold border border-divider hover:border-gold shadow-sm hover:scale-[1.02]'
                 }`}
               >
                 {tab.label}
@@ -99,6 +98,15 @@ export default function TreatmentGrid({ currentCategory, items }: Props) {
               <div className="relative aspect-[2/1] lg:aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#398880] to-[#1A3C3A]">
                 {/* Optional Placeholder Image */}
                 <div className="absolute inset-0 img-placeholder opacity-60 mix-blend-overlay group-hover:scale-105 transition-transform duration-700" />
+                
+                {item.mainServiceImg && (
+                  <img 
+                    src={item.mainServiceImg} 
+                    alt={item.name} 
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+                  />
+                )}
                 
                 {/* Floating Price Pill */}
                 {currentCategory !== 'skin-treatments' && (

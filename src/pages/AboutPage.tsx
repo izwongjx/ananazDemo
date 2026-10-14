@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, MessageCircle, ExternalLink } from 'lucide-react
 import { waGeneral } from '../lib/whatsapp'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import BeforeAfterSlider from '../components/BeforeAfterSlider'
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -60,12 +61,54 @@ const team = [
 ]
 
 const baGallery = [
-  { title: 'Pro Series Skin Tag', category: 'Skin Treatment', desc: 'Complete removal of persistent skin tags in a single targeted session.' },
-  { title: 'Advanced Melasma', category: 'Skin Treatment', desc: 'Significant reduction in deep pigmentation through consistent clinical care.' },
-  { title: 'Milia / Oil Cysts', category: 'Skin Treatment', desc: 'Clear skin surface restoration through professional extraction techniques.' },
-  { title: 'Body Contouring', category: 'Body Spa', desc: 'Firming and detoxification results following our heritage jamu programme.' },
-  { title: 'Bridal Preparation', category: 'Wedding', desc: 'Luminous skin radiance achieved over a 4-week bridal preparation timeline.' },
-  { title: 'Acne Reconstruction', category: 'Therapy', desc: 'Texture refinement and active acne suppression for long-term skin health.' },
+  { 
+    title: 'Acne Recovery', 
+    category: 'Acne', 
+    folder: 'acne',
+    beforeImg: '/images/about/before-and-afters/acne/before.jpg',
+    afterImg: '/images/about/before-and-afters/acne/after.jpg',
+    desc: 'Active acne suppression, soothing inflammation, and texture refinement for long-term skin clarity.' 
+  },
+  { 
+    title: 'Glass Skin Therapy', 
+    category: 'Triple Glow', 
+    folder: 'glass-skin-triple-glow',
+    beforeImg: '/images/about/before-and-afters/glass-skin-triple-glow/before.jpg',
+    afterImg: '/images/about/before-and-afters/glass-skin-triple-glow/after.jpg',
+    desc: 'Triple glow hydration, pore refining, and epidermal smoothing for a luminous glass-skin finish.' 
+  },
+  { 
+    title: 'Sebaceous Hyperplasia', 
+    category: 'Hyperplasia', 
+    folder: 'hyperplasia',
+    beforeImg: '/images/about/before-and-afters/hyperplasia/before.jpg',
+    afterImg: '/images/about/before-and-afters/hyperplasia/after.jpg',
+    desc: 'Precision targeted extraction and surface smoothing of persistent sebaceous hyperplasia bumps.' 
+  },
+  { 
+    title: 'Milia / Oil Cysts', 
+    category: 'Milia / Oil Cyst', 
+    folder: 'milia-oil-cyst',
+    beforeImg: '/images/about/before-and-afters/milia-oil-cyst/before.jpg',
+    afterImg: '/images/about/before-and-afters/milia-oil-cyst/after.jpg',
+    desc: 'Meticulous extraction of hardened oil cysts and milia seeds with smooth skin surface restoration.' 
+  },
+  { 
+    title: 'Skin Bright Therapy', 
+    category: 'Exosome TRX', 
+    folder: 'skin-bright-exosome-trx',
+    beforeImg: '/images/about/before-and-afters/skin-bright-exosome-trx/before.jpg',
+    afterImg: '/images/about/before-and-afters/skin-bright-exosome-trx/after.jpg',
+    desc: 'Intensive tone correction and deep pigmentation reduction powered by advanced Exosome TRX.' 
+  },
+  { 
+    title: 'Skin Tag / Keratosis', 
+    category: 'Skin Tag / Keratosis', 
+    folder: 'skin-tag-keratosis',
+    beforeImg: '/images/about/before-and-afters/skin-tag-keratosis/before.jpg',
+    afterImg: '/images/about/before-and-afters/skin-tag-keratosis/after.jpg',
+    desc: 'Gentle, complete removal of persistent skin tags and seborrheic keratosis growths.' 
+  },
 ]
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -103,11 +146,11 @@ export default function AboutPage() {
   const heroImageY = useTransform(scrollYProgress, [0, 1], ['0%', '20%'])
 
   return (
-    <div className="bg-cream min-h-screen pt-24">
+    <div className="bg-cream min-h-screen">
 
 
       {/* ── HERO ──────────────────────────────────────────────────── */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-end overflow-hidden bg-dark">
+      <section ref={heroRef} className="relative min-h-[90vh] flex items-end overflow-hidden bg-dark pt-20">
         <motion.div style={{ y: heroImageY }} className="absolute inset-0">
           <div className="img-placeholder w-full h-full opacity-40" />
         </motion.div>
@@ -150,9 +193,16 @@ export default function AboutPage() {
       <section className="py-28 lg:py-36">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <FadeUp>
-            <div className="relative">
-              <div className="img-placeholder w-full h-[540px]" />
-              <div className="absolute -bottom-6 -right-6 w-48 h-48 border border-gold/30 pointer-events-none hidden lg:block" />
+            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-tr from-[#1A5F62] via-[#2D8B8E] to-[#3D6060] shadow-2xl h-[620px] lg:h-[680px] flex items-end justify-center group border border-white/10">
+              <div className="absolute top-0 right-0 w-80 h-80 border border-white/10 rounded-full translate-x-1/4 -translate-y-1/4 pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-72 h-72 border border-white/10 rounded-full -translate-x-1/4 translate-y-1/4 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
+              <img
+                src="/images/hero/promo-1.png"
+                alt="Pn Samsinar, Founder"
+                className="relative z-10 max-h-[98%] w-auto object-contain object-bottom drop-shadow-2xl transition-transform duration-700 group-hover:scale-110 origin-bottom scale-105"
+              />
+              <div className="absolute -bottom-6 -right-6 w-48 h-48 border border-gold/30 pointer-events-none hidden lg:block rounded-2xl" />
               <div className="absolute -top-4 -left-4 w-24 h-px bg-gold/50 hidden lg:block" />
               <div className="absolute -top-4 -left-4 w-px h-24 bg-gold/50 hidden lg:block" />
             </div>
@@ -247,25 +297,20 @@ export default function AboutPage() {
               Real Stories.<br /><span className="text-gold italic">Real Results.</span>
             </h2>
             <p className="mt-6 font-body text-muted text-base max-w-lg leading-relaxed">
-              For more than 26 years, we’ve helped thousands of clients feel more confident in their own skin through personalised treatments and careful aftercare.
+              For more than 25 years, we’ve helped thousands of clients feel more confident in their own skin through personalised treatments and careful aftercare.
             </p>
           </FadeUp>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {baGallery.map((item, i) => (
               <FadeUp key={item.title} delay={i * 0.08} className="group">
-                <div className="relative bg-white border border-divider overflow-hidden flex flex-col h-full">
-                  <div className="flex h-64 border-b border-divider overflow-hidden">
-                    <div className="flex-1 relative overflow-hidden group-hover:scale-105 transition-transform duration-700">
-                      <div className="img-placeholder w-full h-full bg-divider" />
-                      <span className="absolute bottom-3 left-3 bg-dark/70 text-off-white text-[9px] uppercase tracking-widest px-2 py-1 backdrop-blur-sm">Before</span>
-                    </div>
-                    <div className="w-px bg-divider z-10" />
-                    <div className="flex-1 relative overflow-hidden group-hover:scale-105 transition-transform duration-700 delay-[50ms]">
-                      <div className="img-placeholder w-full h-full bg-divider" />
-                      <span className="absolute bottom-3 right-3 bg-gold/90 text-off-white text-[9px] uppercase tracking-widest px-2 py-1 backdrop-blur-sm">After</span>
-                    </div>
-                  </div>
+                <div className="relative bg-white border border-divider overflow-hidden flex flex-col h-full rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500">
+                  <BeforeAfterSlider 
+                    beforeSrc={item.beforeImg} 
+                    afterSrc={item.afterImg} 
+                    aspectRatio="4/3" 
+                    className="w-full border-b border-divider" 
+                  />
                   <div className="p-6">
                     <span className="font-body text-[9px] font-bold tracking-[0.2em] uppercase text-gold mb-2 block">{item.category}</span>
                     <h3 className="font-display text-xl font-semibold text-dark mb-2 group-hover:text-gold transition-colors duration-300">{item.title}</h3>
@@ -301,23 +346,17 @@ export default function AboutPage() {
             </p>
           </FadeUp>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {team.map((member, i) => (
-              <FadeUp key={member.name} delay={i * 0.12}>
-                <div className="group flex flex-col">
-                  <div className="relative overflow-hidden">
-                    <div className="img-placeholder w-full h-80 lg:h-96 transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 border border-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                  </div>
-                  <div className="pt-6 border-b border-divider pb-6">
-                    <h3 className="font-display text-2xl font-semibold text-dark">{member.name}</h3>
-                    <p className="font-body text-xs tracking-wide uppercase text-gold mt-1">{member.role}</p>
-                  </div>
-                  <p className="font-body text-sm text-muted leading-relaxed pt-5">{member.bio}</p>
-                </div>
-              </FadeUp>
-            ))}
-          </div>
+          <FadeUp delay={0.2}>
+            <div className="relative w-full aspect-[21/9] bg-divider overflow-hidden rounded-xl">
+              <img 
+                src="/images/about/team-pic/Team Ananaz.jpg" 
+                alt="The Ananaz Team" 
+                className="w-full h-full object-cover" 
+              />
+              {/* Optional: Remove the img tag and just use a div if no placeholder image file exists yet, 
+                  but the user said "add placeholder" for the image path. */}
+            </div>
+          </FadeUp>
         </div>
       </section>
 

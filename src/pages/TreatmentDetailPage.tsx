@@ -96,6 +96,18 @@ export default function TreatmentDetailPage() {
                 aspectRatio="4/5"
                 className="w-full"
               />
+            ) : t.mainServiceImg ? (
+              <div className="relative overflow-hidden rounded-2xl shadow-xl aspect-[4/5] bg-dark group">
+                <img 
+                  src={t.mainServiceImg} 
+                  alt={t.name}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute top-4 left-4 z-10">
+                  <span className={`${t.tagColor} font-body text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1.5 rounded-full shadow-sm`}>{t.tag}</span>
+                </div>
+              </div>
             ) : (
             <div className="relative overflow-hidden rounded-2xl shadow-xl">
               {/* Split panel */}
@@ -312,7 +324,16 @@ export default function TreatmentDetailPage() {
 
           <FadeUp delay={0.3} className="hidden lg:block sticky top-32">
             <div className="relative">
-              <div className="img-placeholder w-full aspect-[3/4] bg-divider" />
+              <div className="img-placeholder w-full aspect-[3/4] bg-divider overflow-hidden relative">
+                {t.treatmentProcessImg && (
+                  <img 
+                    src={t.treatmentProcessImg} 
+                    alt="Treatment Process" 
+                    className="absolute inset-0 w-full h-full object-cover"
+                    onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+                  />
+                )}
+              </div>
               <div className="absolute -bottom-6 -left-6 w-32 h-32 border border-gold/20 -z-10" />
               <div className="absolute top-1/2 -right-10 -translate-y-1/2 font-display text-[12rem] text-dark/[0.03] select-none pointer-events-none rotate-90">
                 Process

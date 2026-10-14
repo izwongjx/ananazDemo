@@ -61,10 +61,10 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-24 flex items-center ${navBg}`}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4, ease: 'easeOut' }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-20 flex items-center ${navBg}`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-12 w-full flex items-center justify-between">
           {/* Logo */}
@@ -146,10 +146,10 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-6">
             <button
               onClick={() => setIsCartOpen(true)}
-              className={`relative p-2 transition-colors ${navTextColor} hover:text-gold`}
+              className={`relative p-2.5 transition-colors ${navTextColor} hover:text-gold`}
               aria-label="View Cart"
             >
-              <ShoppingBag size={20} />
+              <ShoppingBag size={26} />
               {totalItems > 0 && (
                 <span className="absolute -top-1 -right-1 bg-gold text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-cream">
                   {totalItems}
@@ -171,7 +171,7 @@ export default function Navbar() {
               className={`relative p-2 ${navTextColor}`}
               aria-label="View Cart"
             >
-              <ShoppingBag size={20} />
+              <ShoppingBag size={24} />
               {totalItems > 0 && (
                 <span className="absolute -top-1 -right-1 bg-gold text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-cream">
                   {totalItems}
@@ -198,7 +198,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed top-24 left-0 right-0 z-40 bg-white border-t border-divider shadow-lg md:hidden"
+            className="fixed top-20 left-0 right-0 z-40 bg-white border-t border-divider shadow-lg md:hidden"
           >
             <ul className="flex flex-col py-4">
               {links.map(l => (

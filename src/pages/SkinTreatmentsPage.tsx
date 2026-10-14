@@ -8,7 +8,7 @@ import { skinTreatments } from '../data/skinTreatments'
 
 export default function SkinTreatmentsPage() {
   return (
-    <div className="bg-cream min-h-screen pt-24">
+    <div className="bg-cream min-h-screen">
 
 
       {/* ── HERO ─────────────────────────────────────────────────────── */}

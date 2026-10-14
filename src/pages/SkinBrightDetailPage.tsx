@@ -96,6 +96,18 @@ export default function SkinBrightDetailPage() {
                 aspectRatio="4/5"
                 className="w-full"
               />
+            ) : t.mainServiceImg ? (
+              <div className="relative overflow-hidden rounded-2xl shadow-xl aspect-[4/5] bg-dark group">
+                <img 
+                  src={t.mainServiceImg} 
+                  alt={t.name}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute top-4 left-4 z-10">
+                  <span className={`${t.tagColor} font-body text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1.5 rounded-full shadow-sm`}>{t.tag}</span>
+                </div>
+              </div>
             ) : (
             <div className="relative overflow-hidden rounded-2xl shadow-xl">
               {/* Split panel */}

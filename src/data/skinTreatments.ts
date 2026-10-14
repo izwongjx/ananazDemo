@@ -23,11 +23,17 @@ export interface SkinTreatment {
   beforeImage?: string
   /** Optional after image path */
   afterImage?: string
+  mainServiceImg?: string
+  treatmentProcessImg?: string
+  beforeAfterImg?: string
 }
 
 export const skinTreatments: SkinTreatment[] = [
   {
     id: 'skin-tag',
+    mainServiceImg: '/images/collection/signature-skin-renewal/skin-tag/main-service/Skin tag.PNG',
+    treatmentProcessImg: '/images/collection/signature-skin-renewal/skin-tag/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/signature-skin-renewal/skin-tag/before-after/placeholder.jpg',
     num: '01',
     name: 'Skin Tag Removal',
     tag: 'Most Popular',
@@ -37,8 +43,8 @@ export const skinTreatments: SkinTreatment[] = [
     duration: '30–60 min',
     sessions: '1 session',
     shortDesc: 'Soft, flesh-coloured growths that appear in skin folds — neck, underarms, eyelids. Very common after 40.',
-    beforeImage: '/images/skin-tag-before.jpg',
-    afterImage: '/images/skin-tag-after.jpg',
+    beforeImage: '/images/treatments/skin-tag/skin-tag-before.jpg',
+    afterImage: '/images/treatments/skin-tag/skin-tag-after.jpg',
     overview: 'A clinical-grade procedure that uses targeted radiofrequency or plasma energy to safely remove skin tags at the root — leaving skin smooth, clear, and healed within days. Performed by certified therapists with 20+ years of expertise.',
     tags: ['all skin tones', 'laser free', 'minimal downtime', 'proven results', 'smooth recovery'],
     benefits: [
@@ -90,6 +96,9 @@ export const skinTreatments: SkinTreatment[] = [
   },
   {
     id: 'sebhorreic-keratosis',
+    mainServiceImg: '/images/collection/signature-skin-renewal/sebhorreic-keratosis/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/signature-skin-renewal/sebhorreic-keratosis/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/signature-skin-renewal/sebhorreic-keratosis/before-after/placeholder.jpg',
     num: '02',
     name: 'Seborrheic Keratosis Removal',
     tag: 'Highly Effective',
@@ -99,8 +108,8 @@ export const skinTreatments: SkinTreatment[] = [
     duration: '30–60 min',
     sessions: '1 session',
     shortDesc: 'Waxy, stuck-on looking brown or black growths that often appear on the face, chest, or back. Completely benign.',
-    beforeImage: '/images/keratosis-before.jpg',
-    afterImage: '/images/keratosis-after.jpg',
+    beforeImage: '/images/treatments/keratosis/keratosis-before.jpg',
+    afterImage: '/images/treatments/keratosis/keratosis-after.jpg',
     overview: 'A specialized procedure using precise energy to safely dry and remove Seborrheic Keratosis growths at the base. Performed with advanced technique to ensure minimal discomfort and clean skin recovery.',
     tags: ['all skin tones', 'laser free', 'minimal downtime', 'proven results', 'smooth recovery'],
     benefits: [
@@ -152,6 +161,9 @@ export const skinTreatments: SkinTreatment[] = [
   },
   {
     id: 'milia',
+    mainServiceImg: '/images/collection/signature-skin-renewal/milia/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/signature-skin-renewal/milia/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/signature-skin-renewal/milia/before-after/placeholder.jpg',
     num: '03',
     name: 'Milia Removal',
     tag: 'Quick Results',
@@ -161,8 +173,8 @@ export const skinTreatments: SkinTreatment[] = [
     duration: '45–75 min',
     sessions: '1–2 sessions',
     shortDesc: 'Tiny white cysts formed when keratin becomes trapped beneath the skin. Often appear around the eye area and cheeks.',
-    beforeImage: '/images/milia-before.jpg',
-    afterImage: '/images/milia-after.jpg',
+    beforeImage: '/images/about/before-and-afters/milia-oil-cyst/before.jpg',
+    afterImage: '/images/about/before-and-afters/milia-oil-cyst/after.jpg',
     overview: 'Precision treatment that clears stubborn milia and blocked oil cysts through professional extraction and deep pore cleansing. Skin is left completely smooth, congestion-free, and visibly clearer — often in a single session.',
     tags: ['all skin tones', 'laser free', 'minimal downtime', 'proven results', 'smooth recovery'],
     benefits: [
@@ -214,6 +226,9 @@ export const skinTreatments: SkinTreatment[] = [
   },
   {
     id: 'sebaceous-hyperplasia',
+    mainServiceImg: '/images/collection/signature-skin-renewal/sebaceous-hyperplasia/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/signature-skin-renewal/sebaceous-hyperplasia/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/signature-skin-renewal/sebaceous-hyperplasia/before-after/placeholder.jpg',
     num: '04',
     name: 'Sebaceous Hyperplasia Removal',
     tag: 'Most Popular',
@@ -223,8 +238,8 @@ export const skinTreatments: SkinTreatment[] = [
     duration: '30–60 min',
     sessions: '1 session',
     shortDesc: 'Small, yellowish or flesh-colored bumps on the forehead, nose, or cheeks caused by enlarged sebaceous glands.',
-    beforeImage: '/images/hyperplasia-before.jpg',
-    afterImage: '/images/hyperplasia-after.jpg',
+    beforeImage: '/images/treatments/hyperplasia/hyperplasia-before.jpg',
+    afterImage: '/images/treatments/hyperplasia/hyperplasia-after.jpg',
     overview: 'A clinical-grade procedure that uses targeted radiofrequency or plasma energy to safely reduce and remove enlarged sebaceous glands at the root — leaving skin smooth, clear, and healed within days. Performed by certified therapists with 20+ years of expertise.',
     tags: ['all skin tones', 'laser free', 'minimal downtime', 'proven results', 'smooth recovery'],
     benefits: [
@@ -276,6 +291,9 @@ export const skinTreatments: SkinTreatment[] = [
   },
   {
     id: 'oil-seed',
+    mainServiceImg: '/images/collection/signature-skin-renewal/oil-seed/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/signature-skin-renewal/oil-seed/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/signature-skin-renewal/oil-seed/before-after/placeholder.jpg',
     num: '05',
     name: 'Oil Seed Removal',
     tag: 'Quick Results',
@@ -285,8 +303,8 @@ export const skinTreatments: SkinTreatment[] = [
     duration: '45–75 min',
     sessions: '1–2 sessions',
     shortDesc: 'Tiny white cysts formed when keratin becomes trapped beneath the skin. Often appear around the eye area and cheeks.',
-    beforeImage: '/images/milia-before.jpg',
-    afterImage: '/images/milia-after.jpg',
+    beforeImage: '/images/treatments/syringoma/syringoma-before.jpg',
+    afterImage: '/images/treatments/syringoma/syringoma-after.jpg',
     overview: 'Precision treatment that clears stubborn blocked oil cysts through professional extraction and deep pore cleansing. Skin is left completely smooth, congestion-free, and visibly clearer — often in a single session.',
     tags: ['all skin tones', 'laser free', 'minimal downtime', 'proven results', 'smooth recovery'],
     benefits: [

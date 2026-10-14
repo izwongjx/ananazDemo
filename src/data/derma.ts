@@ -3,6 +3,9 @@ import { SkinTreatment } from './skinTreatments'
 export const dermaTreatments: SkinTreatment[] = [
   {
     id: 'advanced-epidermal-renewal',
+    mainServiceImg: '/images/collection/derma-restructuring/advanced-epidermal-renewal/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/derma-restructuring/advanced-epidermal-renewal/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/derma-restructuring/advanced-epidermal-renewal/before-after/placeholder.jpg',
     num: '01',
     name: 'Advanced Epidermal Renewal',
     tag: 'Signature',
