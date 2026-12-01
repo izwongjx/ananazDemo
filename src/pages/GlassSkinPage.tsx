@@ -21,7 +21,7 @@ export default function GlassSkinPage() {
           <div>
             <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
               className="font-body text-xs tracking-[0.25em] uppercase text-gold flex items-center gap-3 mb-5 font-bold">
-              <span className="w-8 h-px bg-gold inline-block" /> Clinical Excellence · 03
+              <span className="w-8 h-px bg-gold inline-block" /> Signature Collection · 02
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -30,7 +30,7 @@ export default function GlassSkinPage() {
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
               className="font-body text-white text-base leading-relaxed max-w-lg">
-              This is the choice for skin that wants to look smoother, brighter, and luminous.
+              Two targeted paths to luminous skin — Triple Glow for immediate radiance, and Exosome + PDRN for deep repair and regeneration.
             </motion.p>
           </div>
 

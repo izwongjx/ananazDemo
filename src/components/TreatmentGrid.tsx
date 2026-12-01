@@ -14,18 +14,22 @@ type TreatmentItem = {
   mainServiceImg?: string
 }
 
+type CategoryId =
+  | 'skin-restoration-programme'
+  | 'glass-skin'
+  | 'skin-rejuvenation-repair'
+  | 'body-wellness'
+
 type Props = {
-  currentCategory: 'derma-restructuring' | 'skin-treatments' | 'glass-skin' | 'skin-rebirth' | 'skin-bright' | 'acne' | 'body-wellness'
+  /** Kept as a string so legacy category pages continue to type-check. */
+  currentCategory: string
   items: TreatmentItem[]
 }
 
-const tabs = [
-  { id: 'derma', label: 'Derma Restructuring Therapy', path: '/derma-restructuring' },
-  { id: 'skin-treatments', label: 'Signature Skin Renewal', path: '/skin-treatments' },
+const tabs: { id: CategoryId; label: string; path: string }[] = [
+  { id: 'skin-restoration-programme', label: 'Skin Restoration Programme', path: '/skin-restoration-programme' },
   { id: 'glass-skin', label: 'Glass Skin Therapy', path: '/glass-skin' },
-  { id: 'skin-rebirth', label: 'Skin Rebirth Therapy', path: '/skin-rebirth' },
-  { id: 'skin-bright', label: 'Skin Bright Therapy', path: '/skin-bright' },
-  { id: 'acne', label: 'Acne Recovery Therapy', path: '/acne' },
+  { id: 'skin-rejuvenation-repair', label: 'Skin Rejuvenation & Repair', path: '/skin-rejuvenation-repair' },
   { id: 'body-wellness', label: 'Body Wellness', path: '/body-wellness' },
 ]
 
@@ -36,7 +40,7 @@ export default function TreatmentGrid({ currentCategory, items }: Props) {
     <div className="w-full">
       {/* Mobile Dropdown (visible only on small screens) */}
       <div className="block lg:hidden mb-8 relative w-full">
-        <select 
+        <select
           value={currentCategory}
           onChange={(e) => {
             const path = tabs.find(t => t.id === e.target.value)?.path
@@ -66,9 +70,9 @@ export default function TreatmentGrid({ currentCategory, items }: Props) {
               <Link
                 key={tab.id}
                 to={tab.path}
-                className={`flex-shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-full font-body text-[11px] tracking-wider uppercase font-bold transition-all duration-300 text-center leading-tight ${
-                  isActive 
-                    ? 'bg-gold text-white shadow-md scale-105' 
+                className={`flex-shrink-0 inline-flex items-center justify-center px-6 py-3 rounded-full font-body text-[11px] tracking-wider uppercase font-bold transition-all duration-300 text-center leading-tight ${
+                  isActive
+                    ? 'bg-gold text-white shadow-md scale-105'
                     : 'bg-white text-dark/70 hover:text-gold border border-divider hover:border-gold shadow-sm hover:scale-[1.02]'
                 }`}
               >
@@ -82,7 +86,7 @@ export default function TreatmentGrid({ currentCategory, items }: Props) {
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
         {items.map((item, index) => (
-          <Link 
+          <Link
             key={item.id}
             to={`/${currentCategory}/${item.id}`}
             className="block hover:no-underline group select-none"
@@ -94,28 +98,25 @@ export default function TreatmentGrid({ currentCategory, items }: Props) {
               transition={{ delay: index * 0.1, duration: 0.6 }}
               className="group flex flex-col bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1 border border-divider h-full"
             >
-               {/* Card Top: Image Area */}
+              {/* Card Top: Image Area */}
               <div className="relative aspect-[2/1] lg:aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#398880] to-[#1A3C3A]">
-                {/* Optional Placeholder Image */}
                 <div className="absolute inset-0 img-placeholder opacity-60 mix-blend-overlay group-hover:scale-105 transition-transform duration-700" />
-                
+
                 {item.mainServiceImg && (
-                  <img 
-                    src={item.mainServiceImg} 
-                    alt={item.name} 
+                  <img
+                    src={item.mainServiceImg}
+                    alt={item.name}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     onError={(e) => { e.currentTarget.style.opacity = '0'; }}
                   />
                 )}
-                
+
                 {/* Floating Price Pill */}
-                {currentCategory !== 'skin-treatments' && (
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 lg:px-4 lg:py-2 rounded-full border border-white/50 shadow-sm">
-                    <span className="font-body text-[9px] lg:text-[10px] uppercase tracking-widest text-[#C18C74] font-bold">
-                      From {item.price}
-                    </span>
-                  </div>
-                )}
+                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 lg:px-4 lg:py-2 rounded-full border border-white/50 shadow-sm">
+                  <span className="font-body text-[9px] lg:text-[10px] uppercase tracking-widest text-[#C18C74] font-bold">
+                    From {item.price}
+                  </span>
+                </div>
               </div>
 
               {/* Card Bottom: Content Area */}
@@ -123,25 +124,23 @@ export default function TreatmentGrid({ currentCategory, items }: Props) {
                 <h3 className="font-display text-xl lg:text-2xl font-semibold text-dark mb-1 lg:mb-3 group-hover:text-[#C18C74] transition-colors duration-300 line-clamp-1 lg:line-clamp-none">
                   {item.name}
                 </h3>
-                
-                {currentCategory !== 'skin-treatments' ? (
-                  <div className="mb-3 lg:mb-4">
-                    <span className="font-display text-base lg:text-lg font-medium text-[#C18C74]">
-                      {item.price}
-                    </span>
-                  </div>
-                ) : (
-                  <p className="font-body text-xs lg:text-sm text-muted leading-relaxed mb-6 mt-1">
-                    {item.shortDesc}
-                  </p>
-                )}
-                
-                {/* Benefits / Tags Pills - Always visible now to make up for removed description */}
+
+                <div className="mb-3 lg:mb-4">
+                  <span className="font-display text-base lg:text-lg font-medium text-[#C18C74]">
+                    {item.price}
+                  </span>
+                </div>
+
+                <p className="font-body text-xs lg:text-sm text-muted leading-relaxed mb-6 mt-1">
+                  {item.shortDesc}
+                </p>
+
+                {/* Benefit / Tag Pills */}
                 {((item.tags && item.tags.length > 0) || (item.benefits && item.benefits.length > 0)) && (
                   <div className="flex flex-wrap gap-2 lg:gap-3 mb-8 mt-auto">
                     {(item.tags || item.benefits!.map(b => b.title)).map((tagText, i) => (
-                      <span 
-                        key={i} 
+                      <span
+                        key={i}
                         className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#EEF7F6] text-[#2b7a71] font-body text-[9px] lg:text-[10px] font-bold tracking-widest uppercase border border-[#486A68]/10 shadow-sm"
                       >
                         {tagText}
@@ -152,9 +151,7 @@ export default function TreatmentGrid({ currentCategory, items }: Props) {
 
                 {/* Action */}
                 <div className="mt-auto pt-2">
-                  <div 
-                    className="w-full flex items-center justify-center gap-2 bg-transparent border border-dark text-dark px-4 py-2.5 lg:px-6 lg:py-3.5 rounded-full font-body text-[10px] lg:text-xs tracking-widest uppercase font-bold group-hover:bg-dark group-hover:text-white transition-all duration-300"
-                  >
+                  <div className="w-full flex items-center justify-center gap-2 bg-transparent border border-dark text-dark px-4 py-2.5 lg:px-6 lg:py-3.5 rounded-full font-body text-[10px] lg:text-xs tracking-widest uppercase font-bold group-hover:bg-dark group-hover:text-white transition-all duration-300">
                     Explore Details
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
                   </div>

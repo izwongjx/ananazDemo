@@ -1,18 +1,15 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Calendar, ChevronDown, Microscope, Heart, ShoppingBag, User, Leaf, Sparkles, Sun, Flower2 } from 'lucide-react'
+import { Menu, X, Calendar, ChevronDown, Microscope, Heart, ShoppingBag, Sparkles, Flower2 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import CartDrawer from './CartDrawer'
 
 const serviceItems = [
-  { label: 'Derma Restructuring Therapy', href: '/derma-restructuring', icon: Sun, desc: 'Deep rejuvenation' },
-  { label: 'Signature Skin Renewal', href: '/skin-treatments', icon: Microscope, desc: 'Skin tags, keratosis, milia' },
-  { label: 'Glass Skin Therapy', href: '/glass-skin', icon: Heart, desc: 'Smoother, brighter skin' },
-  { label: 'Skin Rebirth Therapy', href: '/skin-rebirth', icon: User, desc: 'Repair & regeneration' },
-  { label: 'Skin Bright Therapy', href: '/skin-bright', icon: Sparkles, desc: 'Brightening & radiance' },
-  { label: 'Acne Recovery Therapy', href: '/acne', icon: Leaf, desc: 'Soothe & clear skin' },
-  { label: 'Wellness Collection', href: '/body-wellness', icon: Flower2, desc: 'Restore body & mind' },
+  { label: 'Skin Restoration Programme', href: '/skin-restoration-programme', icon: Microscope, desc: 'Skin tags, milia, acne & more' },
+  { label: 'Glass Skin Therapy', href: '/glass-skin', icon: Heart, desc: 'Triple Glow & Exosome PDRN' },
+  { label: 'Skin Rejuvenation & Repair', href: '/skin-rejuvenation-repair', icon: Sparkles, desc: 'Exosome TRX, peels & glow' },
+  { label: 'Body Wellness', href: '/body-wellness', icon: Flower2, desc: 'Spa rituals & bridal packages' },
 ]
 
 const links = [

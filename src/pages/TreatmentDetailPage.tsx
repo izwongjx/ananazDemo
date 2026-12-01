@@ -1,10 +1,10 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, ShieldCheck, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import { skinTreatments } from '../data/skinTreatments'
+import type { SkinTreatment } from '../data/skinTreatments'
 import { waBook, waGeneral } from '../lib/whatsapp'
 import BeforeAfterSlider from '../components/BeforeAfterSlider'
 
@@ -26,18 +26,25 @@ function FadeUp({ children, delay = 0, className = '' }: { children: ReactNode; 
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
 
-export default function TreatmentDetailPage() {
+type Props = {
+  treatments: SkinTreatment[]
+  categoryPath: string
+  categoryLabel: string
+}
+
+export default function TreatmentDetailPage({ treatments, categoryPath, categoryLabel }: Props) {
   const { id } = useParams<{ id: string }>()
-  const treatment = skinTreatments.find(t => t.id === id)
-
-  if (!treatment) return <Navigate to="/skin-treatments" replace />
-
-  const t = treatment
-  const currentIndex = skinTreatments.indexOf(t)
-  const next = skinTreatments[(currentIndex + 1) % skinTreatments.length]
-  const prev = skinTreatments[(currentIndex - 1 + skinTreatments.length) % skinTreatments.length]
+  const treatment = treatments.find(t => t.id === id)
 
   const [currentExpPage, setCurrentExpPage] = useState(0)
+  useEffect(() => { setCurrentExpPage(0) }, [id])
+
+  if (!treatment) return <Navigate to={categoryPath} replace />
+
+  const t = treatment
+  const currentIndex = treatments.indexOf(t)
+  const next = treatments[(currentIndex + 1) % treatments.length]
+  const prev = treatments[(currentIndex - 1 + treatments.length) % treatments.length]
   const expsPerPage = 2
   const totalExpPages = t.clientExperiences ? Math.ceil(t.clientExperiences.length / expsPerPage) : 0
   const nextExpPage = () => setCurrentExpPage((p) => (p + 1) % totalExpPages)
@@ -58,10 +65,10 @@ export default function TreatmentDetailPage() {
         </span>
 
         <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
-          <Link to="/skin-treatments"
+          <Link to={categoryPath}
             className="inline-flex items-center gap-2 text-white/50 hover:text-gold font-body text-xs font-medium transition-colors mb-10 group">
             <ArrowLeft size={12} className="group-hover:-translate-x-1 transition-transform" />
-            All Skin Treatments
+            All {categoryLabel}
           </Link>
 
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
@@ -419,7 +426,7 @@ export default function TreatmentDetailPage() {
 
       {/* ── NEXT / PREV NAVIGATION ───────────────────────────────────── */}
       <section className="border-t border-divider grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-divider">
-        <Link to={`/skin-treatments/${prev.id}`}
+        <Link to={`${categoryPath}/${prev.id}`}
           className="group flex items-center gap-6 p-8 hover:bg-white transition-colors duration-300">
           <ArrowLeft size={18} className="flex-shrink-0 text-muted group-hover:-translate-x-1 transition-transform group-hover:text-gold" />
           <div>
@@ -427,7 +434,7 @@ export default function TreatmentDetailPage() {
             <p className="font-display text-base font-semibold text-dark group-hover:text-gold transition-colors">{prev.name}</p>
           </div>
         </Link>
-        <Link to={`/skin-treatments/${next.id}`}
+        <Link to={`${categoryPath}/${next.id}`}
           className="group flex items-center justify-end gap-6 p-8 hover:bg-white transition-colors duration-300">
           <div className="text-right">
             <p className="font-body text-[9px] uppercase tracking-widest text-muted mb-1">Next Treatment</p>

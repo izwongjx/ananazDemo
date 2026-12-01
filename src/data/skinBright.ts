@@ -3,8 +3,8 @@ import { SkinTreatment } from './skinTreatments'
 export const skinBrightTreatments: SkinTreatment[] = [
   {
     id: 'exosome-trx',
-    mainServiceImg: '/images/collection/skin-bright/exosome-trx/main-service/placeholder.jpg',
-    treatmentProcessImg: '/images/collection/skin-bright/exosome-trx/treatment-process/placeholder.jpg',
+    mainServiceImg: '/images/collection/skin-rejuvenation-repair/exosome-trx/main-service/placeholder.jpg',
+    treatmentProcessImg: '/images/collection/skin-rejuvenation-repair/exosome-trx/treatment-process/placeholder.jpg',
     beforeImage: '/images/about/before-and-afters/skin-bright-exosome-trx/before.jpg',
     afterImage: '/images/about/before-and-afters/skin-bright-exosome-trx/after.jpg',
     num: '01',

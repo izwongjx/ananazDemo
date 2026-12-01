@@ -1,4 +1,5 @@
 import { SkinTreatment } from './skinTreatments'
+import { skinRebirthTreatments } from './skinRebirth'
 
 export const glassSkinTreatments: SkinTreatment[] = [
   {
@@ -43,5 +44,6 @@ export const glassSkinTreatments: SkinTreatment[] = [
       'Do not apply makeup over the treated area for 24 hours',
       'A small scab may form naturally — do not pick or scratch it',
     ],
-  }
+  },
+  { ...skinRebirthTreatments[0], num: '02' },
 ]

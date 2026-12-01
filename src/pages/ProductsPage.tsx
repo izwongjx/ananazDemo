@@ -62,7 +62,7 @@ export default function ProductsPage() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="font-body text-white text-base leading-relaxed max-w-lg"
           >
-            Each Sinarosa product is formulated with clinically chosen ingredients — verified, transparent, and results-focused. No fillers. No guesswork.
+            Each Sinarosa product is formulated with clinically chosen ingredients, selected for transparency and measurable results. Every formula is developed without unnecessary fillers.
           </motion.p>
         </div>
       </section>

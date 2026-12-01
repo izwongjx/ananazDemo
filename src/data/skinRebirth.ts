@@ -3,9 +3,9 @@ import { SkinTreatment } from './skinTreatments'
 export const skinRebirthTreatments: SkinTreatment[] = [
   {
     id: 'exosome-pdrn',
-    mainServiceImg: '/images/collection/skin-rebirth/exosome-pdrn/main-service/Exosome.PNG',
-    treatmentProcessImg: '/images/collection/skin-rebirth/exosome-pdrn/treatment-process/placeholder.jpg',
-    beforeAfterImg: '/images/collection/skin-rebirth/exosome-pdrn/before-after/placeholder.jpg',
+    mainServiceImg: '/images/collection/glass-skin/exosome-pdrn/main-service/Exosome.PNG',
+    treatmentProcessImg: '/images/collection/glass-skin/exosome-pdrn/treatment-process/placeholder.jpg',
+    beforeAfterImg: '/images/collection/glass-skin/exosome-pdrn/before-after/placeholder.jpg',
     num: '01',
     name: 'Exosome + PDRN',
     tag: 'Signature',

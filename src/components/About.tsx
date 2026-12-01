@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, User, Star, Heart, Leaf, Sparkles, Sun, Flower2 } from 'lucide-react'
+import { Star, Heart, Sparkles, Flower2 } from 'lucide-react'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -15,45 +15,31 @@ const stagger = {
 
 const categories = [
   {
-    title: 'Derma Restructuring Therapy',
-    icon: <Sun size={20} fill="currentColor" />,
-    desc: "Advanced skin restructuring for deep rejuvenation and a healthier skin barrier.",
-    learnMoreHref: '/derma-restructuring',
-  },
-  {
-    title: 'Signature Precision Skin Renewal',
+    title: 'Skin Restoration Programme',
     icon: <Star size={20} fill="currentColor" />,
-    desc: "This program is not just about removal; it supports skin renewal and recovery after treatment.",
-    learnMoreHref: '/skin-treatments',
+    desc: "Clinical removal and recovery for common benign skin concerns, with a considered aftercare plan for every service.",
+    services: ['Skin Tag / Seborrheic Keratosis', 'Milia / Oil Cyst', 'Sebaceous Hyperplasia', 'Acne Recovery Complex'],
+    learnMoreHref: '/skin-restoration-programme',
   },
   {
     title: 'Glass Skin Therapy',
     icon: <Heart size={20} fill="currentColor" />,
     desc: "This is the choice for skin that wants to look smoother, brighter, and luminous.",
+    services: ['Triple Glow', 'Exosome + PDRN'],
     learnMoreHref: '/glass-skin',
   },
   {
-    title: 'Skin Rebirth Therapy',
-    icon: <User size={20} fill="currentColor" />,
-    desc: "This therapy supports repair, regeneration, and a healthier skin appearance.",
-    learnMoreHref: '/skin-rebirth',
-  },
-  {
-    title: 'Skin Bright Therapy',
+    title: 'Skin Rejuvenation & Repair',
     icon: <Sparkles size={20} fill="currentColor" />,
-    desc: "This therapy controls pigmentation and reveals a brighter, more even skin tone.",
-    learnMoreHref: '/skin-bright',
-  },
-  {
-    title: 'Acne Recovery Therapy',
-    icon: <Leaf size={20} fill="currentColor" />,
-    desc: "This treatment helps soothe, clear, and heal acne-prone skin.",
-    learnMoreHref: '/acne',
+    desc: "Regenerative repair, gentle brightening and barrier support for healthier, more resilient skin.",
+    services: ['Exosome + TRX', 'Lightening Peel', 'Triple Glow'],
+    learnMoreHref: '/skin-rejuvenation-repair',
   },
   {
     title: 'Body Wellness',
     icon: <Flower2 size={20} fill="currentColor" />,
     desc: "Restore your body, renew your mind through personalised therapeutic treatments.",
+    services: ['Body Rituals · Ala Carte', 'Signature Bridal Spa'],
     learnMoreHref: '/body-wellness',
   },
 ]
@@ -148,9 +134,19 @@ export default function About() {
                   </div>
                   <div>
                     <h3 className="font-body font-semibold text-[#3d2b1f] text-[15px] leading-tight mb-1">{cat.title}</h3>
-                    <p className="font-body text-[13px] text-[#9e7d6f] font-normal mb-2 leading-[1.6]">
+                    <p className="font-body text-[13px] text-[#9e7d6f] font-normal mb-2.5 leading-[1.6]">
                       {cat.desc}
                     </p>
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                      {cat.services.map((service) => (
+                        <span
+                          key={service}
+                          className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EEF7F6] text-[#2b7a71] font-body text-[10px] font-semibold tracking-wide border border-[#486A68]/10"
+                        >
+                          {service}
+                        </span>
+                      ))}
+                    </div>
                     <span 
                       className="text-[#398880] font-body text-[13px] font-medium inline-flex items-center gap-1 group-hover:text-[#2a6660] transition-colors"
                     >
