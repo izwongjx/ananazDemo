@@ -36,6 +36,7 @@ export default function Hero() {
       bg: 'linear-gradient(to right, #F9E2CA 0%, #B39480 100%)',
       image: '/images/hero/promo/promo5-massage-gem.jpg',
       mobileImage: '/images/hero/promo/promo5-mob.jpg',
+      imgOffsetClass: 'scale-105 translate-x-4',
       alt: 'Pakej Legakan Belikat — Traditional Massage 90 Minutes RM159 with Free Face Massage'
     },
     {
@@ -184,7 +185,7 @@ export default function Hero() {
                 <img
                   src={slides[currentSlide].image}
                   alt={slides[currentSlide].alt ?? ''}
-                  className="absolute inset-0 w-full h-full object-cover object-left-top pt-20 pointer-events-none"
+                  className={`absolute inset-0 w-full h-full object-cover object-left-top pt-20 pointer-events-none ${slides[currentSlide].imgOffsetClass ?? ''}`}
                 />
               </div>
               {/* Soft dark edge at the bottom so the dots stay legible */}
